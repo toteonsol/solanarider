@@ -2654,7 +2654,7 @@ export default function ThreeRide({
            alt-tab to check the venue cost a crossing. The rider's fill log
            showed exactly that pattern (a taker close every 10–20s). The
            autopilot keeps working while the picture is paused. */
-        flattenRef?.current?.(); // and the real position closes NOW
+        // setLane(1) above closes the position; the ride stays LIVE for when you return
       }
     };
     togglePauseRef.current = togglePause;
@@ -3322,8 +3322,7 @@ export default function ThreeRide({
               doPop(
                 wrecks >= 3 ? "💥 WRECKED · RUN OVER" : `💥 CRASHED · SPUN OUT (${wrecks}/3)`,
                 "#ff4d5e");
-              setLane(1); // a crash closes the real position · the safety reflex
-              flattenRef?.current?.();
+              setLane(1); // a crash closes the real position · the ride stays live
               if (navigator.vibrate) navigator.vibrate(80);
               if (wrecks >= 3) finishRun();
             } else {
