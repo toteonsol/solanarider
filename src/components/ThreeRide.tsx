@@ -1481,7 +1481,7 @@ export default function ThreeRide({
     const perplGroup = new THREE.Group();
     const monoMat = new THREE.MeshStandardMaterial({
       color: 0x140a1f,
-      emissive: 0xa855f7,
+      emissive: 0x9945ff,
       emissiveIntensity: 0.35,
       flatShading: true,
     });
@@ -1500,7 +1500,7 @@ export default function ThreeRide({
       new THREE.MeshBasicMaterial({ color: 0x7a4ad0 }));
     perplMoon.position.set(58, 62, -472);
     perplGroup.add(perplMoon);
-    const perplLight = new THREE.PointLight(0xa855f7, 40, 400, 1.7);
+    const perplLight = new THREE.PointLight(0x9945ff, 40, 400, 1.7);
     perplLight.position.set(24, 40, -415);
     perplGroup.add(perplLight);
     perplGroup.visible = false;
@@ -1637,7 +1637,7 @@ export default function ThreeRide({
       .then((m) => {
         for (const [grp, tint] of [
           [lighterGroup, 0x8a8aff],
-          [perplGroup, 0xa855f7],
+          [perplGroup, 0x9945ff],
         ] as const) {
           for (let i = 0; i < 6; i++) {
             const c = m.clone(true);

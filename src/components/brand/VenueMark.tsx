@@ -10,10 +10,10 @@ import type { VenueId } from "@/lib/game/venues";
 // and only its glyph got added.
 export type { VenueId };
 
-// keyed by string: the glyph library keeps every road's mark, the Monad edition
+// keyed by string: the glyph library keeps every road's mark, this edition
 // registry names only the ones it rides
 const PATHS: Record<string, React.ReactNode> = {
-  // stacked book levels, an order book on Monad
+  // stacked book levels, an order book
   kuru: (
     <>
       <path d="M5 7h14" />
@@ -35,7 +35,7 @@ const PATHS: Record<string, React.ReactNode> = {
   // clean lightning bolt
   lighter: <path d="M13 3L5 13h5l-1 8 8-11h-5l1-7z" />,
   lightermain: <path d="M13 3L5 13h5l-1 8 8-11h-5l1-7z" />,
-  // orbit rings, perpetual / Monad
+  // orbit rings, perpetual
   perpl: (
     <>
       <circle cx="12" cy="12" r="3.2" />

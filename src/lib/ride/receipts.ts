@@ -26,7 +26,7 @@ export interface Receipt {
   fills: Fill[];
 }
 
-const KEY = (owner: string | null) => `rtn-monad-receipts-${(owner ?? "practice").toLowerCase()}`;
+const KEY = (owner: string | null) => `rtn-solana-receipts-${(owner ?? "practice").toLowerCase()}`;
 
 export function buildReceipt(
   s: RideState,

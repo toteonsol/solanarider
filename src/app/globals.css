@@ -47,7 +47,7 @@ body {
   --color-solana: var(--solana);
 }
 
-/* Panels written for the Monad flows (wallet, margin, spot, receipts) speak
+/* Panels written for the wallet flows (wallet, margin, spot, receipts) speak
    the Grand Prix grammar too: square steel plates, display-face buttons,
    telemetry digits. */
 @theme inline {

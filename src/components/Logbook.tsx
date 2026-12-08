@@ -60,7 +60,7 @@ export function Logbook({ owner }: { owner: string | null }) {
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k?.startsWith("rtn-monad-receipts-")) all.push(...(JSON.parse(localStorage.getItem(k) || "[]") as Receipt[]));
+          if (k?.startsWith("rtn-solana-receipts-")) all.push(...(JSON.parse(localStorage.getItem(k) || "[]") as Receipt[]));
         }
       } catch {}
       const older: Row[] = (all.length ? all : loadReceipts(owner))

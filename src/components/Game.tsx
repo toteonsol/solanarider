@@ -66,7 +66,7 @@ export function Game() {
     read();
     void fetchStreak().then(setStreak);
     try {
-      setIntro(!localStorage.getItem("rtn-monad-intro"));
+      setIntro(!localStorage.getItem("rtn-solana-intro"));
     } catch {}
     window.addEventListener("focus", read);
     const launch = () => setPicker(true);
@@ -94,7 +94,7 @@ export function Game() {
   const closeIntro = () => {
     setIntro(false);
     try {
-      localStorage.setItem("rtn-monad-intro", "1");
+      localStorage.setItem("rtn-solana-intro", "1");
     } catch {}
   };
   // the worlds' own "go live right here" / "stop" buttons

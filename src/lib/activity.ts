@@ -16,7 +16,7 @@ export type Activity =
   | { kind: "deposit" | "withdraw"; id: string; at: number; route: "passkey"; amount: number; created?: boolean; txs: { label: string; hash: string }[] }
   | { kind: "send"; id: string; at: number; route: "passkey"; token: "AUSD" | "MON"; amount: number; to: string; txs: { label: string; hash: string }[] };
 
-const KEY = "rtn-monad-activity";
+const KEY = "rtn-solana-activity";
 
 export function loadActivity(): (Activity & WithOwner)[] {
   try {

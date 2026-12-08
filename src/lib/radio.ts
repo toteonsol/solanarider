@@ -29,13 +29,13 @@ const seen = new Set<string>();
 const emit = () => subs.forEach((f) => f());
 
 try {
-  const raw = typeof window !== "undefined" ? localStorage.getItem("rtn-monad-radio") : null;
+  const raw = typeof window !== "undefined" ? localStorage.getItem("rtn-solana-radio") : null;
   if (raw) notices = (JSON.parse(raw) as Notice[]).slice(0, 30);
 } catch {}
 
 function persist() {
   try {
-    localStorage.setItem("rtn-monad-radio", JSON.stringify(notices.slice(0, 30)));
+    localStorage.setItem("rtn-solana-radio", JSON.stringify(notices.slice(0, 30)));
   } catch {}
 }
 
