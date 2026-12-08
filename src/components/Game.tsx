@@ -186,7 +186,7 @@ export function Game() {
         <div className="flex items-center gap-2.5">
           <Logomark size={26} />
           <span className="display text-[14px] font-black tracking-tight text-bone">
-            SOLANA <span className="text-papaya">RIDER</span>
+            SOLANA <span className="sol-grad">RIDER</span>
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -228,7 +228,7 @@ export function Game() {
               <h1 className="display text-center text-[34px] font-black uppercase leading-[1.04] tracking-tight text-bone min-[900px]:text-[58px] [text-shadow:_0_2px_12px_rgba(0,0,0,0.9)]">
                 Drive the market.
                 <br />
-                <span className="text-papaya">Ride it on</span> <span className="gp-outline-thin min-[900px]:[-webkit-text-stroke:2px_var(--bone)]">Solana.</span>
+                <span className="sol-grad">Ride it on Solana.</span>
               </h1>
               <p className="mx-auto mt-4 max-w-[440px] text-center text-[13.5px] leading-relaxed text-flat min-[900px]:max-w-[560px] min-[900px]:text-[16px] [text-shadow:_0_1px_8px_rgba(0,0,0,0.95)]">
                 A racing, surfing and rhythm game where every lane you hold is a <span className="text-bone">tiny, capped, auto-closed Phoenix trade</span>,

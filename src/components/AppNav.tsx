@@ -107,7 +107,7 @@ export default function AppNav({
       <div className="flex min-h-[44px] items-center gap-2.5 px-2 lg:mb-6 lg:mt-2">
         <Logomark size={28} />
         <span className="display hidden text-[15px] font-black tracking-tight text-bone min-[420px]:inline lg:inline">
-          SOLANA <span className="text-papaya">RIDER</span>
+          SOLANA <span className="sol-grad">RIDER</span>
         </span>
       </div>
       <div className="flex flex-1 items-center justify-end gap-2 lg:flex-none lg:flex-col lg:items-stretch lg:justify-start lg:gap-0.5">

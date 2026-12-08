@@ -114,3 +114,6 @@ body {
 .glow {
   box-shadow: 0 0 22px rgba(171,108,255, 0.35);
 }
+
+/* Solana's signature sweep, purple into green. */
+.sol-grad { background: linear-gradient(90deg, #ab6cff, #14f195); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
