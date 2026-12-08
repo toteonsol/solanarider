@@ -199,7 +199,7 @@ export function Game() {
       <div className="fixed right-5 top-4 z-50 hidden lg:block">
         <RadioBell onRide={rideThis} />
       </div>
-      <RadioToasts onRide={rideThis} />
+      <RadioToasts onRide={rideThis} ridesOnly />
 
       {bridge.armed && tab !== "trade" && (
         <button onClick={() => go("trade")} className="display sticky top-0 z-40 flex w-full items-center justify-center gap-2 border-b-2 border-chart bg-ink/95 py-2 text-[11px] font-bold uppercase tracking-wide text-chart backdrop-blur">
