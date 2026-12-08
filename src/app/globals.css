@@ -1,10 +1,10 @@
-/* The Grand Prix design system (imported from Ride the Now) in Monad livery.
+/* The Grand Prix design system (imported from Ride the Now) in Solana livery.
    Only token VALUES change here, so every imported world and panel repaints
    at once; nothing structural is overridden. */
 @import "./globals.rtn.css";
 
 :root {
-  /* night: Monad's near-black, a violet cast instead of warm asphalt */
+  /* night: Solana's near-black, a violet cast instead of warm asphalt */
   --ink: #0e091c;
   --ink-soft: #140e27;
   --ink-raised: #1b1433;
@@ -12,9 +12,9 @@
   --hairline: #2a2148;
   --steel: #3d3168;
 
-  /* money and LIVE: Monad cyan · warnings and sells: Monad pink */
-  --chart: #85e6ff;
-  --chart-dim: #2b6a7c;
+  /* money and LIVE: Solana green · warnings and sells: pink */
+  --chart: #14f195;
+  --chart-dim: #0b7a4d;
   --blood: #ff8ee4;
   --amber: #ffae45;
   --sky: #b9e3f9;
@@ -24,14 +24,14 @@
   --flat: #a49dc9;
   --flat-dim: #968ebf;
 
-  /* the signature livery: Monad purple, lifted a step so ink text on a CTA
+  /* the signature livery: Solana purple, lifted a step so ink text on a CTA
      stays readable (≥ 5:1) */
-  --papaya: #8a74ff;
-  --papaya-hot: #a897ff;
-  --lav: #ddd7fe;
+  --papaya: #ab6cff;
+  --papaya-hot: #bf8fff;
+  --lav: #e6d6ff;
 
-  /* Monad's own purple, for marks and glows */
-  --monad: #6e54ff;
+  /* Solana's own purple, for marks and glows */
+  --solana: #9945ff;
 
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
@@ -39,12 +39,12 @@
 
 body {
   background-image:
-    radial-gradient(110% 70% at 50% 0%, rgba(110, 84, 255, 0.08), transparent 62%),
-    radial-gradient(90% 60% at 100% 100%, rgba(133, 230, 255, 0.04), transparent 60%);
+    radial-gradient(110% 70% at 50% 0%, rgba(153,69,255, 0.08), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(20,241,149, 0.04), transparent 60%);
 }
 
 @theme inline {
-  --color-monad: var(--monad);
+  --color-solana: var(--solana);
 }
 
 /* Panels written for the Monad flows (wallet, margin, spot, receipts) speak
@@ -112,5 +112,5 @@ body {
   font-family: var(--font-display);
 }
 .glow {
-  box-shadow: 0 0 22px rgba(138, 116, 255, 0.35);
+  box-shadow: 0 0 22px rgba(171,108,255, 0.35);
 }

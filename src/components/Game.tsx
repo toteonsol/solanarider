@@ -453,7 +453,7 @@ function PitLane() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(42% 40% at 28% 14%, rgba(110,84,255,.16), transparent 64%), radial-gradient(38% 38% at 74% 8%, rgba(255,142,228,.07), transparent 64%), radial-gradient(40% 34% at 50% 56%, rgba(133,230,255,.06), transparent 66%)",
+            "radial-gradient(42% 40% at 28% 14%, rgba(153,69,255,.16), transparent 64%), radial-gradient(38% 38% at 74% 8%, rgba(255,142,228,.07), transparent 64%), radial-gradient(40% 34% at 50% 56%, rgba(20,241,149,.06), transparent 66%)",
         }}
       />
       <div

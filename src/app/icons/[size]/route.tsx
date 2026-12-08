@@ -8,12 +8,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ size: s
   const size = SIZES.has(n) ? n : 192;
   return new ImageResponse(
     (
-      <div style={{ width: size, height: size, display: "flex", background: "#6e54ff" }}>
+      <div style={{ width: size, height: size, display: "flex", background: "#9945ff" }}>
         <svg width={size} height={size} viewBox="0 0 512 512">
-          <rect width="512" height="512" fill="#6e54ff" />
+          <rect width="512" height="512" fill="#9945ff" />
           <path d="M0 330 C 110 330, 150 175, 260 175 S 420 300, 512 380 L 512 512 L 0 512 Z" fill="#0e091c" />
-          <path d="M0 330 C 110 330, 150 175, 260 175 S 420 300, 512 380" stroke="#85e6ff" strokeWidth="26" fill="none" strokeLinecap="round" />
-          <ellipse cx="262" cy="150" rx="66" ry="14" fill="#85e6ff" />
+          <path d="M0 330 C 110 330, 150 175, 260 175 S 420 300, 512 380" stroke="#14f195" strokeWidth="26" fill="none" strokeLinecap="round" />
+          <ellipse cx="262" cy="150" rx="66" ry="14" fill="#14f195" />
           <circle cx="262" cy="86" r="28" fill="#f3f0ff" />
           <rect x="255" y="110" width="14" height="30" fill="#f3f0ff" />
         </svg>

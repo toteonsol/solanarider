@@ -228,11 +228,11 @@ const WORLDS = {
   },
   perpl: {
     label: "SOLANA RUN · Phoenix",
-    base: [0.07, 0.04, 0.12] as const, // deep Monad purple night
+    base: [0.07, 0.04, 0.12] as const, // deep Solana purple night
     hemiSky: 0x7a4ad0,
     hemiGround: 0x0e0818,
     moon: 0xe0c8ff,
-    rail: 0xa855f7, // Monad violet · perpl's signature glow
+    rail: 0x14f195, // Solana green
     rock: 0x2a2234, // amethyst-veined dark
   },
   extended: {
@@ -2219,9 +2219,9 @@ export default function ThreeRide({
       g.textBaseline = "middle";
       g.font = "700 34px Archivo, system-ui, sans-serif";
       g.fillStyle = "rgba(245,239,226,0.85)";
-      g.fillText("ride the now · monad", 1008, 30);
+      g.fillText("ride the now · solana", 1008, 30);
       g.font = "700 26px Archivo, system-ui, sans-serif";
-      g.fillStyle = "rgba(138,116,255,0.9)";
+      g.fillStyle = "rgba(171,108,255,0.9)";
       g.fillText(code ? `ride with ${code}` : "drive the market · farm every road", 1008, 68);
       const tex = new THREE.CanvasTexture(c);
       const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
@@ -2501,7 +2501,7 @@ export default function ThreeRide({
         new THREE.TorusGeometry(4.6, 0.2, 10, 40),
         new THREE.MeshStandardMaterial({
           color: 0x2a1204,
-          emissive: hot ? 0x8a74ff : 0x6ab8ff,
+          emissive: hot ? 0xab6cff : 0x6ab8ff,
           emissiveIntensity: 2.6,
         }));
       ring.position.y = 4.2;
@@ -2509,7 +2509,7 @@ export default function ThreeRide({
       const veil = new THREE.Mesh(
         new THREE.CircleGeometry(4.4, 40),
         new THREE.MeshBasicMaterial({
-          color: hot ? 0x8a74ff : 0x6ab8ff,
+          color: hot ? 0xab6cff : 0x6ab8ff,
           transparent: true,
           opacity: 0.07,
           side: THREE.DoubleSide,
@@ -3502,7 +3502,7 @@ export default function ThreeRide({
             portalStreak > 1
               ? `🌀 REGIME CHAIN ×${portalStreak} +$${portalPay}`
               : `🌀 REGIME CROSSED +$${portalPay}`,
-            "#8a74ff");
+            "#ab6cff");
           if (portalStreak > 1) {
             bumpCombo(0.5);
             hlRef.current?.highlight(`regime-chain-x${portalStreak}`);

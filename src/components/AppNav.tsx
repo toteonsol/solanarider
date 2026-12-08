@@ -288,7 +288,7 @@ export function MobileTabs({
         onClick={() => window.dispatchEvent(new Event("rtn-quick-launch"))}
         aria-label={tr("Quick launch")}
       >
-        <span className="grid h-11 w-11 place-items-center border-2 border-papaya bg-ink text-[20px] shadow-[0_0_18px_rgba(138,116,255,.45)]" aria-hidden>⚡</span>
+        <span className="grid h-11 w-11 place-items-center border-2 border-papaya bg-ink text-[20px] shadow-[0_0_18px_rgba(171,108,255,.45)]" aria-hidden>⚡</span>
         {tr("Launch")}
       </button>
       <button className={t(tab === "money")} {...(tab === "money" ? { "aria-current": "page" as const } : {})} onClick={onMoney}>

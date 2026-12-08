@@ -33,7 +33,7 @@ export function History({ owner }: { owner: string | null }) {
             <div>
               <div className="text-sm">
                 {r.autopilot ? "Passenger" : "Surfer"} · {r.asset}
-                <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] ${r.mode === "live" ? "bg-monad/30 text-lavender" : "bg-ink-3 text-mute"}`}>
+                <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] ${r.mode === "live" ? "bg-solana/30 text-lavender" : "bg-ink-3 text-mute"}`}>
                   {r.mode}
                 </span>
               </div>

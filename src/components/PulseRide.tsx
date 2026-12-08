@@ -266,7 +266,7 @@ export default function PulseRide({
       color: 0x101418,
       roughness: 0.35,
       metalness: 0.6,
-      emissive: 0x8a74ff,
+      emissive: 0xab6cff,
       emissiveIntensity: 0.9,
     });
     // A real craft, not a cone: fuselage + canopy + swept wings + twin

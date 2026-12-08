@@ -33,7 +33,7 @@ export default function About() {
       <h1 className="font-display mt-4 text-4xl font-bold leading-tight sm:text-5xl">
         Drive the market.
         <br />
-        <span className="text-monad">Ride it on Solana.</span>
+        <span className="text-solana">Ride it on Solana.</span>
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-lavender/90">
         Solana Rider turns trading into a game you already understand. Phoenix&apos;s live order book draws the road, the wave and
@@ -45,7 +45,7 @@ export default function About() {
         <ol className="grid gap-2 sm:grid-cols-5">
           {FLOW.map((f, i) => (
             <li key={f.k} className="card px-4 py-3">
-              <div className="num text-xs text-monad">0{i + 1}</div>
+              <div className="num text-xs text-solana">0{i + 1}</div>
               <div className="font-display mt-1 font-bold">{f.k}</div>
               <p className="mt-1 text-sm text-lavender/80">{f.v}</p>
             </li>
