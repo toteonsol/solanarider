@@ -11,7 +11,7 @@
 import type { Keypair } from "@solana/web3.js";
 import type { ExecResult, Executor } from "./engine";
 import { fetchOnChainPosition, placeOrder } from "@/lib/phoenix/rise";
-import { PHOENIX_TAKER_BPS } from "@/lib/phoenix/config";
+import { PHOENIX, PHOENIX_TAKER_BPS } from "@/lib/phoenix/config";
 
 /** Worst price an IOC may fill at, as a fraction of mid. */
 const SLIP = 0.004;
@@ -26,10 +26,44 @@ export class PhoenixExecutor implements Executor {
     private symbol: string,
   ) {}
 
+  /** Phoenix's own trade record, newest first. It is the venue's word on what
+   *  filled, and it does not depend on the public RPC being fresh. */
+  private async history(): Promise<Trade[]> {
+    try {
+      const r = await fetch(`${PHOENIX.apiUrl}/v1/trader/${this.authority}/trades-history?limit=15`, { cache: "no-store" });
+      if (!r.ok) return [];
+      const j = (await r.json()) as { data?: Trade[] };
+      return (j.data ?? []).filter((t) => t.marketSymbol === this.symbol);
+    } catch {
+      return [];
+    }
+  }
+
+  /** The open position: the chain, cross-checked against the trade record. */
   private async pos() {
-    const p = await fetchOnChainPosition(this.authority, this.symbol);
-    if (!p) throw new Error("Could not read your Phoenix position on chain, so no order was sent.");
+    const [p, h] = await Promise.all([fetchOnChainPosition(this.authority, this.symbol).catch(() => null), this.history()]);
+    const last = h[0];
+    const recent = last && Date.now() - Date.parse(last.timestamp) < 15 * 60_000;
+    if (recent && (!p || p.baseUnits === 0) && Number(last.baseLotsAfter) !== 0) {
+      return { baseUnits: Number(last.baseLotsAfter), entryPx: Number(last.price) };
+    }
+    if (!p) throw new Error("Could not read your Phoenix position, so no order was sent. Try again in a moment.");
     return p;
+  }
+
+  /** What one of our own transactions filled, once Phoenix has recorded it. */
+  private async filled(signature: string | undefined, beforeUnits: number) {
+    for (let i = 0; i < 8; i++) {
+      await new Promise((r) => setTimeout(r, i ? 1200 : 500));
+      const mine = signature ? (await this.history()).filter((t) => t.signature === signature) : [];
+      if (mine.length) {
+        const size = mine.reduce((n, t) => n + Math.abs(Number(t.baseLotsDelta)), 0);
+        return { size, px: Number(mine[0].price) };
+      }
+      const now = await fetchOnChainPosition(this.authority, this.symbol).catch(() => null);
+      if (now && now.baseUnits !== beforeUnits) return { size: Math.abs(now.baseUnits - beforeUnits), px: now.entryPx };
+    }
+    return null;
   }
 
   async open(side: 1 | -1, usd: number, mid: number): Promise<ExecResult> {
@@ -42,17 +76,10 @@ export class PhoenixExecutor implements Executor {
         this.signer,
       );
       if (ack.status === "rejected") return { ok: false, error: ack.error };
-      let after = await this.pos();
-      // a fresh fill can take a few seconds to show on the RPC
-      for (let i = 0; i < 4 && (after.baseUnits - before.baseUnits) * side <= 0; i++) {
-        await new Promise((r) => setTimeout(r, 1200));
-        after = await this.pos();
-      }
-      const moved = (after.baseUnits - before.baseUnits) * side;
-      if (moved <= 0) {
-        return { ok: false, error: ack.status === "unknown" ? ack.error : "IOC found no liquidity inside the limit; nothing filled", txid: ack.signature };
-      }
-      return { ok: true, px: after.entryPx || mid, size: moved, fee: (moved * (after.entryPx || mid) * PHOENIX_TAKER_BPS) / 1e4, txid: ack.signature };
+      const f = await this.filled(ack.signature, before.baseUnits);
+      if (!f) return { ok: false, error: "Sent, but no fill seen. Check phoenix.trade before riding on.", txid: ack.signature };
+      const px = f.px || mid;
+      return { ok: true, px, size: f.size, fee: (f.size * px * PHOENIX_TAKER_BPS) / 1e4, txid: ack.signature };
     } catch (e) {
       return { ok: false, error: short(e) };
     }
@@ -69,15 +96,17 @@ export class PhoenixExecutor implements Executor {
         this.signer,
       );
       if (ack.status === "rejected") return { ok: false, error: ack.error };
-      const left = await this.pos();
-      const closed = Math.abs(p.baseUnits) - Math.abs(left.baseUnits);
-      if (closed <= 0) return { ok: false, error: ack.status === "unknown" ? ack.error : "close found no liquidity inside the limit", txid: ack.signature };
-      return { ok: true, px: mid, size: closed, fee: (closed * mid * PHOENIX_TAKER_BPS) / 1e4, txid: ack.signature };
+      const f = await this.filled(ack.signature, p.baseUnits);
+      if (!f) return { ok: false, error: "Close sent, but not confirmed yet. Check phoenix.trade.", txid: ack.signature };
+      const px = f.px || mid;
+      return { ok: true, px, size: f.size, fee: (f.size * px * PHOENIX_TAKER_BPS) / 1e4, txid: ack.signature };
     } catch (e) {
       return { ok: false, error: short(e) };
     }
   }
 }
+
+type Trade = { marketSymbol: string; signature: string; timestamp: string; baseLotsAfter: string; baseLotsDelta: string; price: string };
 
 function short(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e);

@@ -189,7 +189,7 @@ function HowItFlows() {
       <ol className="list-decimal space-y-1 pl-5 text-lavender/90">
         <li>Connect Phantom or Solflare. It owns your Phoenix account.</li>
         <li>Deposit a few USDC on phoenix.trade. That is your margin, and it stays in your Phoenix account.</li>
-        <li>Approve the trade key once. It gets a little SOL for fees and can only place and close orders.</li>
+        <li>Approve the trade key once. It gets a little SOL for fees and can only place and close orders. The key lives only in this browser: clearing site data makes a new one, and the old key's fee SOL stays behind unless you backed it up.</li>
         <li>Ride. Each lane change is one IOC order on Phoenix, a Solana transaction you can open.</li>
         <li>Withdraw the fee SOL back to your wallet any time, and your USDC on phoenix.trade.</li>
       </ol>

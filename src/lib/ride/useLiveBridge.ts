@@ -122,9 +122,13 @@ export function useLiveBridge(asset: string) {
     const owner: string | null = sol.owner;
     const e = new RideEngine(exec, rails);
     let seen = 0;
+    let told = "";
     const autopilot = modeRef.current === "passenger";
     e.subscribe((s) => {
       setState(s);
+      // a refused or unseen order is said out loud, never swallowed
+      if (s.lastError && s.lastError !== told) radio({ kind: "ride", tone: "warn", title: "That order did not go through", body: s.lastError, asset: m.name });
+      told = s.lastError;
       // collect every fill's tx before a final submit can take the trail
       for (; seen < s.fills.length; seen++) {
         const f = s.fills[seen];
