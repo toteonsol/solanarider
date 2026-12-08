@@ -26,6 +26,7 @@ export function MoneyScreen() {
   const [st, setSt] = useState<ActionState>({ phase: "idle" });
   const [showBackup, setShowBackup] = useState(false);
   const [restore, setRestore] = useState("");
+  const [copied, setCopied] = useState(false);
 
   if (!sol.owner) {
     return (
@@ -112,6 +113,26 @@ export function MoneyScreen() {
             </>
           ) : (
             <>
+              {!k.backedUp && (
+                <div role="alert" className="mt-3 border-2 border-amber bg-amber/10 p-3">
+                  <div className="display text-[13px] font-black uppercase text-amber">Save your key now</div>
+                  <p className="mt-1 text-[12.5px] leading-snug text-lavender">
+                    This key exists only in this browser. If you clear site data or switch devices it is gone, with the SOL on it. Copy the backup
+                    line and keep it somewhere private.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      className="btn btn-primary !px-3"
+                      onClick={() => void navigator.clipboard.writeText(sol.backupText() ?? "").then(() => setCopied(true), () => setShowBackup(true))}
+                    >
+                      {copied ? "Copied. Paste it somewhere safe" : "Copy backup line"}
+                    </button>
+                    <button className="btn btn-ghost !px-3" disabled={!copied && !showBackup} onClick={sol.markBackedUp}>
+                      I saved it
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div>
                   <div className="label !text-[10px]">SOL for fees</div>
@@ -155,8 +176,9 @@ export function MoneyScreen() {
               )}
             </>
           )}
+          {!k && <p className="mt-3 text-[12px] text-amber">Approved a key here before? Paste its backup line below instead of approving a new one, so you do not pay for fees twice.</p>}
           {!k && (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-2 flex gap-2">
               <input
                 value={restore}
                 onChange={(e) => setRestore(e.target.value)}

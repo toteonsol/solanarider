@@ -52,6 +52,7 @@ export interface SolanaWallet {
   withdraw: () => Promise<string | null>;
   refresh: () => Promise<void>;
   backupText: () => string | null;
+  markBackedUp: () => void;
   restore: (text: string) => void;
 }
 
@@ -219,6 +220,9 @@ export function SolanaProvider({ children }: { children: React.ReactNode }) {
       withdraw,
       refresh,
       backupText: () => (key ? phoenixBackupText(key) : null),
+      markBackedUp: () => {
+        if (key) setKey(repinPhoenixKey(key, { backedUp: true }));
+      },
       restore: (text: string) => {
         try {
           const k = importPhoenixBackup(text);
