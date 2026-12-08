@@ -42,7 +42,12 @@ export class PhoenixExecutor implements Executor {
         this.signer,
       );
       if (ack.status === "rejected") return { ok: false, error: ack.error };
-      const after = await this.pos();
+      let after = await this.pos();
+      // a fresh fill can take a few seconds to show on the RPC
+      for (let i = 0; i < 4 && (after.baseUnits - before.baseUnits) * side <= 0; i++) {
+        await new Promise((r) => setTimeout(r, 1200));
+        after = await this.pos();
+      }
       const moved = (after.baseUnits - before.baseUnits) * side;
       if (moved <= 0) {
         return { ok: false, error: ack.status === "unknown" ? ack.error : "IOC found no liquidity inside the limit; nothing filled", txid: ack.signature };

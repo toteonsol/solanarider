@@ -723,7 +723,7 @@ export default function ThreeRide({
     if (!overRef.current) {
       const h = hudRef.current;
       const r = realRef?.current;
-      if (modeRef.current !== "passenger") flattenRef?.current?.(); // safety first: no position outlives the ride (passenger: the engine outlives the picture by design)
+      flattenRef?.current?.(); // safety first: no position outlives the ride (passenger: the engine outlives the picture by design)
       const rec = saveRide({
         mode: "3d",
         live: !!r && r.fills > 0,
@@ -1899,7 +1899,7 @@ export default function ThreeRide({
       gameOver = true;
       overRef.current = true;
       sfx.runOver();
-      if (modeRef.current !== "passenger") flattenRef?.current?.(); // real position closes the moment the run ends
+      flattenRef?.current?.(); // real position closes the moment the run ends
       const h = { score: Math.round(score), coins: coinsGot };
       const r = realRef?.current;
       const prevBest = career().bestRidePoints;
@@ -2654,7 +2654,7 @@ export default function ThreeRide({
            alt-tab to check the venue cost a crossing. The rider's fill log
            showed exactly that pattern (a taker close every 10–20s). The
            autopilot keeps working while the picture is paused. */
-        if (modeRef.current !== "passenger") flattenRef?.current?.(); // and the real position closes NOW
+        flattenRef?.current?.(); // and the real position closes NOW
       }
     };
     togglePauseRef.current = togglePause;
@@ -3671,7 +3671,7 @@ export default function ThreeRide({
       renderer.domElement.removeEventListener("pointercancel", tapUp);
       removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);
-      if (modeRef.current !== "passenger") flattenRef?.current?.(); // leaving the road closes any real position · passenger keeps farming, the cockpit still shows STOP
+      flattenRef?.current?.(); // leaving the road closes any real position · passenger keeps farming, the cockpit still shows STOP
       music.stop();
       engine.stop();
       feed.stop();

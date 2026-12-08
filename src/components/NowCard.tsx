@@ -62,9 +62,9 @@ export function NowCard({
       key: "usdc",
       label: "USDC",
       title: "Put a few USDC on Phoenix.",
-      body: "Phoenix margins in USDC. Deposit on phoenix.trade with the same wallet; it stays in your own Phoenix account.",
-      cta: "how to fund",
-      go: onWallet,
+      body: "Phoenix margins in USDC. Open phoenix.trade, connect the same wallet and deposit. If it asks for an invite, mine is XZA68CP3. The money stays in your own Phoenix account.",
+      cta: "open phoenix.trade",
+      go: () => window.open("https://phoenix.trade", "_blank", "noopener"),
     },
     {
       key: "key",

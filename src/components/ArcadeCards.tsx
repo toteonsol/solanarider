@@ -37,8 +37,8 @@ const CARTS = [
     no: "02",
     title: "Surfer",
     desc: "carve the LIVE price swell · lip = long, trough = short",
-    tag: "● LIVE",
-    live: true,
+    tag: "COMING SOON",
+    live: false,
     accent: "#4DC3FF",
     shot: "/game/surf3d.jpg",
   },
@@ -47,8 +47,8 @@ const CARTS = [
     no: "03",
     title: "Pulse",
     desc: "rhythm tunnel · the tempo IS the tape",
-    tag: "● LIVE",
-    live: true,
+    tag: "COMING SOON",
+    live: false,
     accent: "var(--papaya)",
     shot: "/game/pulse3d.jpg",
   },
@@ -76,14 +76,15 @@ export function Cartridges({
       <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <div className="display text-[19px] font-black uppercase text-bone min-[900px]:text-[22px]">The grid</div>
         <div className={`text-[12px] ${cue ? "font-bold text-papaya" : "text-flat"}`}>
-          {cue ? "you're LIVE · pick one, your ride trades while you play" : "three worlds · one engine · every move a Phoenix trade on Solana · practice free"}
+          {cue ? "you're LIVE · pick one, your ride trades while you play" : "Ride is open · every move a Phoenix trade on Solana · practice free"}
         </div>
-        <div className="ml-auto text-[11px] font-bold text-chart">all three PLAYABLE</div>
+        <div className="ml-auto text-[11px] font-bold text-chart">Ride is playable</div>
       </div>
       <div className={`grid grid-cols-1 border-2 min-[560px]:grid-cols-3 ${cue ? "border-papaya motion-safe:animate-[rtn-beacon_1.6s_ease-in-out_infinite]" : "border-steel"}`}>
         {CARTS.map((c, i) => (
           <button
             key={c.key}
+            disabled={!c.live}
             onClick={
               c.key === "surfer"
                 ? onPlaySurf
@@ -91,10 +92,10 @@ export function Cartridges({
                   ? onPlayPulse
                   : onPlayRide
             }
-            className={`group relative min-h-[150px] overflow-hidden text-left transition min-[900px]:min-h-[220px] ${
+            className={`group relative disabled:cursor-default disabled:opacity-45 min-h-[150px] overflow-hidden text-left transition min-[900px]:min-h-[220px] ${
               i < 2 ? "border-b-2 border-dashed border-hairline min-[560px]:border-b-0 min-[560px]:border-r-2" : ""
             }`}
-            title="play now · free practice, no wallet"
+            title={c.live ? "play now · free practice, no wallet" : "coming soon"}
           >
             {/* the real 3D frame from this cartridge's own world */}
             <span

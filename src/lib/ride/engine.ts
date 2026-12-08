@@ -125,6 +125,7 @@ export const netPnl = (s: RideState, mid: number) => s.realized + unrealized(s, 
 export class RideEngine {
   state: RideState = freshState();
   private lastOrderAt = 0;
+  private ending = false;
   private listeners = new Set<(s: RideState) => void>();
 
   constructor(
@@ -155,11 +156,12 @@ export class RideEngine {
   start() {
     this.state = { ...freshState(), status: "riding", startedAt: Date.now() };
     this.lastOrderAt = 0;
+    this.ending = false;
     this.emit();
   }
 
   setTarget(b: Band) {
-    if (this.state.status !== "riding") return;
+    if (this.state.status !== "riding" || this.ending) return;
     this.state.target = b;
     this.emit();
   }
@@ -167,7 +169,7 @@ export class RideEngine {
   /** Call on every price tick. Runs the rails, then moves one step toward target. */
   async tick(mid: number, who: "player" | "passenger" = "player") {
     const s = this.state;
-    if (s.status !== "riding" || !mid) return;
+    if (s.status !== "riding" || this.ending || !mid) return;
 
     // rails that end the ride
     const net = netPnl(s, mid);
@@ -276,20 +278,37 @@ export class RideEngine {
     this.emit();
   }
 
-  /** End the ride and flatten. Safe to call more than once. */
+  /** End the ride and flatten. Safe to call more than once. The venue is the
+   *  truth: it is asked to close even when the engine believes it is flat, and
+   *  flat has to be seen twice, so a late fill cannot be left open. */
   async end(mid: number, reason = "end") {
     const s = this.state;
-    if (s.status === "ended") return;
+    if (s.status === "ended" || this.ending) return;
+    this.ending = true;
     s.target = 0;
     s.endReason = reason;
     // wait out an in-flight order, then flatten
-    for (let i = 0; i < 40 && s.busy; i++) await new Promise((r) => setTimeout(r, 250));
+    for (let i = 0; i < 120 && s.busy; i++) await new Promise((r) => setTimeout(r, 250));
     if (s.size) await this.closeNow(mid, reason === "loss-limit" ? "loss-limit" : "end");
-    if (s.size) {
-      // one retry: a failed flatten must never be silent
-      await new Promise((r) => setTimeout(r, 1200));
-      await this.closeNow(mid, "end");
+    let flat = 0;
+    for (let i = 0; i < 6 && flat < 2; i++) {
+      await new Promise((r) => setTimeout(r, i ? 1800 : 600));
+      const r = await this.exec.close(mid).catch((e) => ({ ok: false, error: String(e) }) as ExecResult);
+      if (r.ok && !r.size) {
+        flat += 1;
+        continue;
+      }
+      flat = 0;
+      if (r.ok) {
+        s.fees += r.fee ?? 0;
+        s.volume += (r.size ?? 0) * (r.px || mid);
+        s.fills.push({ at: Date.now(), action: "close", px: r.px || mid, size: r.size ?? 0, notional: (r.size ?? 0) * (r.px || mid), fee: r.fee ?? 0, reason: "end", txid: r.txid });
+        s.size = 0;
+        s.entryPx = 0;
+        s.band = 0;
+      } else s.lastError = r.error ?? "close refused";
     }
+    s.lastError = flat ? "" : `Your position may still be open. Close it now from the red bar or on the exchange. ${s.lastError}`;
     s.status = "ended";
     s.endedAt = Date.now();
     this.emit();

@@ -7,6 +7,7 @@
  * Phoenix cockpit, and Money. One live bridge carries every world's lane
  * changes to Phoenix on Solana.
  */
+import OpenPositionBar from "./OpenPositionBar";
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import AppNav, { MobileTabs, type AppTab } from "./AppNav";
@@ -39,8 +40,6 @@ import { usd } from "@/lib/fmt";
 
 // the worlds are heavy (three.js); load each only when it opens
 const ThreeRide = dynamic(() => import("./ThreeRide"), { ssr: false });
-const SurfRide = dynamic(() => import("./SurfRide"), { ssr: false });
-const PulseRide = dynamic(() => import("./PulseRide"), { ssr: false });
 
 type MoneyLens = "wallet" | "history";
 
@@ -145,7 +144,7 @@ export function Game() {
     };
     return (
       <div className="fixed inset-0 z-[90] bg-ink">
-        {world === "ride" && (
+        {(world === "ride" || world === "surfer" || world === "pulse") && (
           <ThreeRide
             {...common}
             world="perpl"
@@ -155,8 +154,6 @@ export function Game() {
             }}
           />
         )}
-        {world === "surfer" && <SurfRide {...common} />}
-        {world === "pulse" && <PulseRide {...common} />}
         <LiveChip bridge={bridge} asset={asset} onRide={rideThis} />
         <div className="pointer-events-none fixed right-3 top-[calc(212px+var(--safe-top))] z-[93] flex flex-col items-end">
           <PitWall bridge={bridge} asset={asset} onSwitch={(a) => void switchRoad(a)} compact />
@@ -170,7 +167,8 @@ export function Game() {
 
   return (
     <div className="min-h-[100dvh] lg:pl-[232px]">
-      <AppNav
+      {!bridge.armed && <OpenPositionBar />}
+        <AppNav
         tab={tab}
         moneyLens={tab === "money" ? moneyLens : undefined}
         youLens={tab === "you" ? "profile" : undefined}
@@ -221,6 +219,15 @@ export function Game() {
           <div className="relative w-full px-4 pt-2">
             <PitLane />
             <div className="relative mx-auto w-full max-w-[440px] min-[900px]:max-w-[720px]">
+              <NowCard
+                onPlay={() => setPicker(true)}
+                onWallet={() => openMoney("wallet")}
+                onTrade={() => go("trade")}
+                onPassenger={() => {
+                  bridge.setMode("passenger");
+                  go("trade");
+                }}
+              />
               <HeroCar />
               <div className="mx-auto mb-4 flex w-fit items-center gap-2 border border-steel px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-flat min-[900px]:text-[11.5px]">
                 Solana · Phoenix perps · your keys, your account
@@ -279,15 +286,6 @@ export function Game() {
                 </div>
               )}
 
-              <NowCard
-                onPlay={() => setPicker(true)}
-                onWallet={() => openMoney("wallet")}
-                onTrade={() => go("trade")}
-                onPassenger={() => {
-                  bridge.setMode("passenger");
-                  go("trade");
-                }}
-              />
               <div className="mx-auto mt-3 flex w-full max-w-[560px] items-center justify-center">
                 <button
                   onClick={() => go("trade")}

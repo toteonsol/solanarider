@@ -77,8 +77,7 @@ export default function GamePicker({
               Pick your ride
             </h2>
             <p className="mt-2 max-w-[620px] text-[12.5px] leading-snug text-flat">
-              Three worlds, one engine. Every move in each is the same capped Phoenix trade on Solana and
-              they share your points, so this is a taste question, not a strategy one.{" "}
+              Ride is open now: right lane long, left lane short, centre flat. Surfer and Pulse are coming soon.{" "}
               <b className="text-bone">
                 {armed ? "You are live, so this lap trades on Phoenix for real." : "Practice is free and needs no wallet."}
               </b>
@@ -92,12 +91,13 @@ export default function GamePicker({
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 border-y-2 border-steel min-[720px]:grid-cols-2 min-[1000px]:grid-cols-5">
+        <div className="mt-4 grid grid-cols-1 border-y-2 border-steel min-[720px]:grid-cols-2 min-[1000px]:grid-cols-3">
           {GAMES.map((g, i) => (
             <button
               key={g.key}
               onClick={() => onPick(g.key)}
-              className={`group relative min-h-[210px] overflow-hidden text-left transition ${
+              disabled={g.key !== "ride"}
+              className={`group relative disabled:cursor-default disabled:opacity-45 min-h-[210px] overflow-hidden text-left transition ${
                 i < GAMES.length - 1 ? "border-b-2 border-dashed border-hairline min-[1000px]:border-b-0 min-[1000px]:border-r-2" : ""
               } ${i === 1 ? "min-[720px]:border-b-2 min-[1000px]:border-b-0" : ""}`}
             >
@@ -124,10 +124,10 @@ export default function GamePicker({
                 </span>
                 <span className="text-[11.5px] leading-snug text-bone/75">{g.line}</span>
                 <span className="display mt-1 text-[9.5px] font-bold uppercase tracking-[0.12em] text-papaya">
-                  {g.best}
+                  {g.key === "ride" ? g.best : "coming soon"}
                 </span>
                 <span className="display mt-2 w-fit bg-papaya px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-ink opacity-0 transition group-hover:opacity-100">
-                  ▶ drive this
+                  {g.key === "ride" ? "▶ drive this" : "coming soon"}
                 </span>
               </span>
             </button>
