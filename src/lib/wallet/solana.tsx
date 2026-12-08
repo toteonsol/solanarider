@@ -12,7 +12,7 @@
  *                  little SOL for network fees, which can be sent back to
  *                  the owner wallet at any time.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { connectOwner, disconnectOwner, getSolanaProvider, ownerSignAndSend } from "@/lib/phoenix/phantom";
 import {
@@ -24,7 +24,7 @@ import {
   repinPhoenixKey,
   type PhoenixKey,
 } from "@/lib/phoenix/agent";
-import { buildDelegationTx, buildGasTopUpTx, GAS_SEED_SOL, phxOrdersLeft, sweepGasToOwner } from "@/lib/phoenix/rise";
+import { approvalProblem, buildDelegationTx, buildGasTopUpTx, friendlyPhoenixError, GAS_SEED_SOL, phxOrdersLeft, sweepGasToOwner } from "@/lib/phoenix/rise";
 import { fetchPhoenixCollateral, fetchSolBalance } from "@/lib/phoenix/config";
 import { logActivity } from "@/lib/activity";
 
@@ -45,6 +45,8 @@ export interface SolanaWallet {
   disconnect: () => Promise<void>;
   /** make (or reuse) the trade key and sign the one-time approval + fee seed */
   approve: () => Promise<string | null>;
+  /** the reason the last action failed, readable right after it returns */
+  lastError: () => string;
   topUp: (sol?: number) => Promise<string | null>;
   /** send the trade key's SOL back to the owner wallet */
   withdraw: () => Promise<string | null>;
@@ -107,13 +109,19 @@ export function SolanaProvider({ children }: { children: React.ReactNode }) {
     return () => clearInterval(t);
   }, [owner, refresh]);
 
+  const errorRef = useRef("");
+
   const run = async <T,>(label: string, f: () => Promise<T>): Promise<T | null> => {
     setBusy(label);
     setError("");
+    errorRef.current = "";
     try {
       return await f();
     } catch (e) {
-      setError(e instanceof Error ? e.message.split("\n")[0].slice(0, 200) : String(e));
+      const raw = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
+      const why = friendlyPhoenixError(raw.split("\n")[0].slice(0, 200));
+      errorRef.current = why;
+      setError(why);
       return null;
     } finally {
       setBusy("");
@@ -151,6 +159,10 @@ export function SolanaProvider({ children }: { children: React.ReactNode }) {
       const seed = (keySol ?? 0) < GAS_SEED_SOL / 2;
       const tx = await buildDelegationTx(owner, k.pubkey, seed);
       if (!tx) throw new Error("Phoenix could not build the approval right now. Try again in a moment.");
+      // simulate first, so a wallet with no Phoenix account or too little SOL
+      // is told why instead of seeing a bare wallet failure
+      const why = await approvalProblem(tx);
+      if (why) throw new Error(why);
       const sig = await ownerSignAndSend(tx);
       const next = repinPhoenixKey(k, { delegated: true });
       setKey(next);
@@ -202,6 +214,7 @@ export function SolanaProvider({ children }: { children: React.ReactNode }) {
       connect,
       disconnect,
       approve,
+      lastError: () => errorRef.current,
       topUp,
       withdraw,
       refresh,

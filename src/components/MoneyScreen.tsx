@@ -43,7 +43,7 @@ export function MoneyScreen() {
     if (sig) {
       setSt({ phase: "done", title: done, lines: [line], txs: [{ label: done, hash: sig }] });
       radio({ kind: "wallet", tone: "good", title: done, body: line, tx: sig });
-    } else setSt({ phase: "error", message: sol.error || "It did not go through. Nothing moved.", hint: "Check your wallet and try again." });
+    } else setSt({ phase: "error", message: sol.lastError() || "It did not go through. Nothing moved.", hint: "Nothing moved. Fix the line above and try again." });
   };
 
   const k = sol.key;

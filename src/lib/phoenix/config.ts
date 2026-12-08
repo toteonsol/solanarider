@@ -15,7 +15,7 @@ export const PHOENIX = {
   wsUrl: process.env.NEXT_PUBLIC_PHOENIX_WS_URL || "wss://perp-api.phoenix.trade/v1/ws",
   // A real RPC is strongly advised for live rides (the public mainnet RPC
   // rate-limits hard). Practice needs no RPC at all.
-  rpcUrl: process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com",
+  rpcUrl: process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://solana-rpc.publicnode.com",
   appUrl: "https://phoenix.trade",
 } as const;
 

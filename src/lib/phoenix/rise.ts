@@ -257,6 +257,23 @@ export async function buildDelegationTx(
   }
 }
 
+/** Dry-run the approval. Returns a plain reason if it would fail, else "". */
+export async function approvalProblem(txBase64: string): Promise<string> {
+  try {
+    const tx = Transaction.from(Buffer.from(txBase64, "base64"));
+    const sim = await conn().simulateTransaction(tx);
+    if (!sim.value.err) return "";
+    const log = `${JSON.stringify(sim.value.err)} ${(sim.value.logs ?? []).join(" ")}`.toLowerCase();
+    if (/insufficient lamports|insufficientfunds|debit an account|accountnotfound/.test(log))
+      return "Your wallet needs a little SOL first: about 0.01 SOL covers the approval and the trade key's fees.";
+    if (/uninitialized|account does not exist|accountownedbywrongprogram|invalid account owner|invalidaccountdata|illegalowner|incorrectprogramid/.test(log))
+      return "This wallet has no Phoenix account yet. Open phoenix.trade, connect this wallet, deposit a little USDC, then approve here.";
+    return `Solana rejected the approval in a dry run (${JSON.stringify(sim.value.err).slice(0, 80)}). Check this wallet has a Phoenix account and a little SOL.`;
+  } catch {
+    return ""; // a failed dry run must not block the wallet
+  }
+}
+
 /** Build a one-tap gas TOP-UP: transfer SOL from the owner (Phantom) to the
  *  trade key. For already-delegated keys, or when the gas tank runs low. */
 export async function buildGasTopUpTx(
