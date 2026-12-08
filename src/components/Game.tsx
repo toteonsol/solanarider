@@ -385,7 +385,7 @@ export function Game() {
                   [
                     ["X · @web3wikis", "https://x.com/web3wikis"],
                     ["Telegram · @surpassinggoogle", "https://t.me/surpassinggoogle"],
-                    ["GitHub · source", "https://github.com/toteonsol/solana-rider"],
+                    ["GitHub · source", "https://github.com/toteonsol/solanarider"],
                     ["How it works", "/about"],
                   ] as const
                 ).map(([t, h]) => (
